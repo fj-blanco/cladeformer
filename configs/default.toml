@@ -1,0 +1,59 @@
+# CladeFormer default configuration (CPU-friendly). Override any key on the
+# command line with: --set train.epochs=20 model.geometry="lorentz"
+seed = 0
+device = "auto"   # auto | cpu | cuda | mps
+
+[data]
+corpus = "data/corpus.npz"
+tree = "data/tree.json.gz"
+vocab = "data/vocab.json"
+mutation_rates = "data/mutation_rates.csv"   # locus,rate CSV for the mutation augmentation (cladeformer estimate-rates)
+
+[model]
+d_model = 128
+n_layers = 4
+n_heads = 8
+dim_feedforward = 512
+dropout = 0.1
+geometry = "euclidean"   # "lorentz" for the hyperbolic head
+mlm_bins = 96
+
+[pretrain]
+epochs = 3
+batch_size = 128
+lr = 5e-4
+weight_decay = 0.01
+warmup_steps = 500
+mask_range = [0.15, 0.25]
+max_train_samples = 0
+out = "runs/pretrain"
+
+[train]
+epochs = 10
+batch_size = 128
+lr = 3e-4
+head_lr = 1e-3
+weight_decay = 0.01
+warmup_steps = 500
+depth_alpha = 0.0
+init_from = "runs/pretrain/best.pt"
+max_train_samples = 0
+out = "runs/hierarchy"
+
+[train.augment]
+p_panel = 0.5
+p_dropout = 0.3
+dropout_range = [0.1, 0.5]
+min_loci = 6
+rare_min = 20
+max_synthetic_per_clade = 19
+max_synthetic_fraction = 0.3
+generations = [1, 30]
+default_mutation_rate = 0.0025
+
+[calibrate]
+alpha = 0.05
+beam_width = 16
+min_prob = 0.001
+max_samples = 5000
+out = "runs/hierarchy/calibration.json"

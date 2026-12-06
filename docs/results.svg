@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="832" height="570" viewBox="0 0 832 570">
+<rect width="832" height="570" fill="#ffffff"/>
+<text x="32" y="54" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#0b0b0b" text-anchor="start">Y-STR haplogroup prediction</text>
+<text x="32" y="80" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#52514e" text-anchor="start">Top-1 accuracy (%) at NevGen's 2019 General level (523 classes)</text>
+<rect x="300" y="148" width="118" height="276" rx="6" fill="#e6effb"/>
+<rect x="682" y="148" width="118" height="276" rx="6" fill="#e6effb"/>
+<text x="300.0" y="112" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#0b0b0b" text-anchor="middle">Held-out archive kits</text>
+<text x="300.0" y="130" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52514e" text-anchor="middle">15,080 kits, tested once</text>
+<line x1="190" x2="410" y1="140" y2="140" stroke="#d9d8d3"/>
+<text x="623.0" y="112" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#0b0b0b" text-anchor="middle">Recently added kits</text>
+<text x="623.0" y="130" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52514e" text-anchor="middle">sample of 200 kits per panel</text>
+<line x1="454" x2="792" y1="140" y2="140" stroke="#d9d8d3"/>
+<text x="32" y="172" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#52514e" text-anchor="start">Panel</text>
+<text x="241.0" y="172" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="500" fill="#52514e" text-anchor="middle">NevGen</text>
+<text x="359.0" y="172" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="650" fill="#2a78d6" text-anchor="middle">CladeFormer</text>
+<text x="505.0" y="172" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="500" fill="#52514e" text-anchor="middle">NevGen</text>
+<text x="623.0" y="172" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="500" fill="#52514e" text-anchor="middle">Semargl</text>
+<text x="741.0" y="172" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="650" fill="#2a78d6" text-anchor="middle">CladeFormer</text>
+<line x1="32" x2="800" y1="184" y2="184" stroke="#0b0b0b" stroke-width="1"/>
+<text x="32" y="210" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="500" fill="#0b0b0b" text-anchor="start">Y-12</text>
+<text x="241.0" y="210" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#0b0b0b" text-anchor="middle">77.4</text>
+<text x="359.0" y="210" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#0b0b0b" text-anchor="middle">86.1</text>
+<text x="505.0" y="210" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#0b0b0b" text-anchor="middle">74.5</text>
+<text x="623.0" y="210" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#0b0b0b" text-anchor="middle">74.5</text>
+<text x="741.0" y="210" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#0b0b0b" text-anchor="middle">85.5</text>
+<line x1="32" x2="800" y1="224" y2="224" stroke="#d9d8d3" stroke-width="0.75"/>
+<text x="32" y="250" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="500" fill="#0b0b0b" text-anchor="start">Y-37</text>
+<text x="241.0" y="250" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#0b0b0b" text-anchor="middle">91.3</text>
+<text x="359.0" y="250" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#0b0b0b" text-anchor="middle">95.4</text>
+<text x="505.0" y="250" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#0b0b0b" text-anchor="middle">90.0</text>
+<text x="623.0" y="250" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#0b0b0b" text-anchor="middle">87.0</text>
+<text x="741.0" y="250" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#0b0b0b" text-anchor="middle">95.5</text>
+<line x1="32" x2="800" y1="264" y2="264" stroke="#d9d8d3" stroke-width="0.75"/>
+<text x="32" y="290" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="500" fill="#0b0b0b" text-anchor="start">Y-67</text>
+<text x="241.0" y="290" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#0b0b0b" text-anchor="middle">91.5</text>
+<text x="359.0" y="290" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#0b0b0b" text-anchor="middle">96.3</text>
+<text x="505.0" y="290" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#0b0b0b" text-anchor="middle">89.5</text>
+<text x="623.0" y="290" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#0b0b0b" text-anchor="middle">89.0</text>
+<text x="741.0" y="290" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#0b0b0b" text-anchor="middle">97.5</text>
+<line x1="32" x2="800" y1="304" y2="304" stroke="#d9d8d3" stroke-width="0.75"/>
+<text x="32" y="330" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="500" fill="#0b0b0b" text-anchor="start">Y-111</text>
+<text x="241.0" y="330" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#0b0b0b" text-anchor="middle">91.9</text>
+<text x="359.0" y="330" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#0b0b0b" text-anchor="middle">96.6</text>
+<text x="505.0" y="330" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#0b0b0b" text-anchor="middle">88.5</text>
+<text x="623.0" y="330" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#0b0b0b" text-anchor="middle">89.5</text>
+<text x="741.0" y="330" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#0b0b0b" text-anchor="middle">97.5</text>
+<line x1="32" x2="800" y1="344" y2="344" stroke="#d9d8d3" stroke-width="0.75"/>
+<text x="32" y="370" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="500" fill="#0b0b0b" text-anchor="start">Yfiler</text>
+<text x="241.0" y="370" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#0b0b0b" text-anchor="middle">88.4</text>
+<text x="359.0" y="370" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#0b0b0b" text-anchor="middle">88.7</text>
+<text x="505.0" y="370" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#0b0b0b" text-anchor="middle">87.5</text>
+<text x="623.0" y="370" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#0b0b0b" text-anchor="middle">80.5</text>
+<text x="741.0" y="370" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#0b0b0b" text-anchor="middle">88.0</text>
+<line x1="32" x2="800" y1="384" y2="384" stroke="#d9d8d3" stroke-width="0.75"/>
+<text x="32" y="410" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="500" fill="#0b0b0b" text-anchor="start">PowerPlex Y23</text>
+<text x="241.0" y="410" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#0b0b0b" text-anchor="middle">91.9</text>
+<text x="359.0" y="410" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#0b0b0b" text-anchor="middle">91.3</text>
+<text x="505.0" y="410" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#0b0b0b" text-anchor="middle">88.5</text>
+<text x="623.0" y="410" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#0b0b0b" text-anchor="middle">88.0</text>
+<text x="741.0" y="410" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#0b0b0b" text-anchor="middle">92.5</text>
+<line x1="32" x2="800" y1="424" y2="424" stroke="#0b0b0b" stroke-width="1"/>
+<text x="32" y="454" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#8a8984" text-anchor="start">Kits with an SNP-confirmed haplogroup, held out from training. Archive kits were set aside before</text>
+<text x="32" y="474" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#8a8984" text-anchor="start">training and scored once, with the model frozen. Recently added kits are less likely to be in the</text>
+<text x="32" y="494" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#8a8984" text-anchor="start">reference data of the other tools; a sample of them was also run through Semargl's predictor.</text>
+<text x="32" y="514" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#8a8984" text-anchor="start">NevGen: desktop v1.1 (2019). Semargl: predictor.ddns.net, based on the YFull tree.</text>
+<text x="32" y="534" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#8a8984" text-anchor="start">Bold: best in the row within each group. On archive Yfiler and Y23 kits the difference is not significant.</text>
+</svg>

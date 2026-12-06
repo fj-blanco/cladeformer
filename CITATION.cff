@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use CladeFormer in your work, please cite it as below."
+title: "CladeFormer: Y-DNA haplogroup prediction from Y-STR markers"
+type: software
+authors:
+  - family-names: "Blanco-Romero"
+    given-names: "Javier"
+version: "0.1.0"
+repository-code: "https://github.com/fj-blanco/cladeformer"
+license: MIT
+keywords:
+  - Y-DNA
+  - Y-STR
+  - haplogroup prediction
+  - genetic genealogy
+  - transformer

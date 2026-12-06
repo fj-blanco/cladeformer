@@ -1,0 +1,66 @@
+# Configuration of the released model: d_model 256, 6 layers, 10 epochs of pretraining and 30 of
+# supervised training. Prefer a GPU. Override any key with --set, e.g. --set train.epochs=20
+seed = 0
+device = "auto"   # auto | cpu | cuda | mps
+
+[data]
+corpus = "data/corpus.npz"
+tree = "data/tree.json.gz"
+vocab = "data/vocab.json"
+mutation_rates = "data/mutation_rates.csv"   # locus,rate CSV (cladeformer estimate-rates)
+mutation_params = "data/mutation_params.json"   # scripts/calibrate_mutation.py
+
+[model]
+d_model = 256
+n_layers = 6
+n_heads = 8
+dim_feedforward = 512
+dropout = 0.1
+geometry = "euclidean"   # "lorentz" for the hyperbolic head
+mlm_bins = 96
+
+[pretrain]
+epochs = 10
+batch_size = 128
+lr = 5e-4
+weight_decay = 0.01
+warmup_steps = 500
+mask_range = [0.15, 0.25]
+max_train_samples = 0
+out = "runs/large/pretrain"
+
+[train]
+epochs = 30
+batch_size = 128
+lr = 3e-4
+head_lr = 1e-3
+weight_decay = 0.01
+warmup_steps = 500
+depth_alpha = 0.0
+init_from = "runs/large/pretrain/best.pt"
+max_train_samples = 0
+out = "runs/large/hierarchy"
+val_views = ["Y-12", "Y-37", "Y-67", "Yfiler", "Y23"]   # logged each epoch
+
+[train.augment]
+mutation_model = "v2"   # see AugmentConfig
+p_panel = 0.5
+lab_share = 0.3333333333   # share of panel crops of kits with a complete Yfiler/Y23 that go to those panels
+lab_min_coverage = 1.0   # only kits with the complete panel
+lab_weights = { Y23 = 2.0, Yfiler = 1.0 }   # kits covering both: Y23 twice as often
+p_dropout = 0.3
+dropout_range = [0.1, 0.5]
+min_loci = 6
+rare_min = 20
+max_synthetic_per_clade = 19
+max_synthetic_fraction = 0.3
+generations = [1, 30]
+default_mutation_rate = 0.0025
+
+[calibrate]
+lab_panels = true   # thresholds for Yfiler / PowerPlex Y23 profiles
+alpha = 0.05
+beam_width = 16
+min_prob = 0.001
+max_samples = 5000
+out = "runs/large/hierarchy/calibration.json"
