@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CladeFormer: Y-DNA haplogroup predictor</title>
+  <meta name="description" content="Predict a Y-DNA haplogroup from Y-STR markers, in your browser.">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <a class="brand" href="./">CladeFormer</a>
+      <nav>
+        <a href="./" aria-current="page">Predictor</a>
+        <a href="about.html">About</a>
+        <a href="https://github.com/fj-blanco/cladeformer">GitHub</a>
+        <a href="https://huggingface.co/fj-blanco/cladeformer">Model card</a>
+      </nav>
+      <span class="version">model: <span id="version">–</span></span>
+    </div>
+  </header>
+
+  <main class="app">
+    <section class="input">
+      <h1>Y-DNA haplogroup from Y-STR markers</h1>
+      <p class="lead">Paste your markers or upload a table. The model runs on this page: your markers are not sent anywhere.</p>
+
+      <div class="tabs" role="tablist">
+        <button role="tab" data-tab="one" aria-selected="true">One kit</button>
+        <button role="tab" data-tab="many" aria-selected="false">Many kits</button>
+      </div>
+
+      <div id="one" role="tabpanel">
+        <div class="card">
+          <label for="paste" class="label">Paste markers</label>
+          <textarea id="paste" rows="7" spellcheck="false" placeholder="DYS393 13
+DYS390 24
+DYS385 11-14
+…
+Also: DYS393=13, …, the two rows copied from a FamilyTreeDNA results page, or the values alone in FamilyTreeDNA order."></textarea>
+          <p id="paste-note" class="note warn-note"></p>
+          <div class="buttons">
+            <button id="predict" class="primary">Predict</button>
+            <button id="example">Example</button>
+            <button id="clear">Clear</button>
+            <span id="filled" class="note"></span>
+          </div>
+        </div>
+        <div id="markers"></div>
+      </div>
+
+      <div id="many" role="tabpanel" hidden>
+        <label id="drop" class="drop card">
+          <input id="file" type="file" accept=".csv,.tsv,.tab,.txt">
+          <strong>Choose a CSV or TSV file</strong> or drop it here
+          <span class="note">One row per kit and one column per marker; the first column is the kit id. Multi-copy
+            markers as <code>11-14</code>, or in separate columns (<code>DYS385a</code>, <code>DYS385b</code>).</span>
+        </label>
+        <p id="table-note" class="note"></p>
+      </div>
+    </section>
+
+    <section class="output" aria-live="polite">
+      <div class="card result-card">
+        <div id="empty" class="empty">
+          <p class="empty-title">The prediction appears here</p>
+          <p class="note">The model (about 110 MB) is downloaded on the first prediction and then cached.</p>
+        </div>
+        <p id="status" class="status" hidden></p>
+        <div id="progress" class="progress" hidden><div id="progress-bar"></div></div>
+        <div id="single-result"></div>
+        <div id="table-result" hidden>
+          <button id="download" hidden>Download results (CSV)</button>
+          <div id="table-body"></div>
+          <div id="table-detail"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

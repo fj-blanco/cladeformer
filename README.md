@@ -5,8 +5,9 @@ Y-111 panels, the forensic panels Yfiler and PowerPlex Y23, and any partial set 
 prediction is a clade of the FamilyTreeDNA haplotree as of 20 November 2026, at the deepest level the
 markers support, together with the probability of every clade on the way down.
 
-The trained model is on Hugging Face:
-[fj-blanco/cladeformer](https://huggingface.co/fj-blanco/cladeformer).
+Try it in your browser at [fj-blanco.github.io/cladeformer](https://fj-blanco.github.io/cladeformer/): paste
+markers or upload a table; the model runs locally and the markers are not sent anywhere. The trained model is
+on Hugging Face: [fj-blanco/cladeformer](https://huggingface.co/fj-blanco/cladeformer).
 
 ## How it works
 
@@ -89,6 +90,13 @@ includes DYS389I, and `0` means a null allele.
 
 To use a specific model version, add `revision`, for example
 `Predictor.from_pretrained("fj-blanco/cladeformer", revision="2026.12")`.
+
+## Web version
+
+The page in [`docs/`](docs/) runs the model in the browser with ONNX Runtime Web. Its model files (encoder in ONNX,
+node vectors in float16, the tree and the calibration) are in the `web/` folder of the Hugging Face repository and
+are produced by `cladeformer export --model fj-blanco/cladeformer --out web/`. On 398 test kits the browser gives the
+same call, panel and alerts as the Python package.
 
 ## Training your own model
 

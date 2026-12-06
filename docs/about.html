@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About CladeFormer</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="version.js"></script>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <a class="brand" href="./">CladeFormer</a>
+      <nav>
+        <a href="./">Predictor</a>
+        <a href="about.html" aria-current="page">About</a>
+        <a href="https://github.com/fj-blanco/cladeformer">GitHub</a>
+        <a href="https://huggingface.co/fj-blanco/cladeformer">Model card</a>
+      </nav>
+      <span class="version">model: <span id="version">–</span></span>
+    </div>
+  </header>
+
+  <main class="page">
+    <h1>About CladeFormer</h1>
+    <p>CladeFormer predicts the Y-DNA haplogroup from Y-STR markers. It accepts FamilyTreeDNA's Y-12 to Y-111
+      panels, the forensic panels Yfiler and PowerPlex Y23, and any partial set of markers.</p>
+
+    <h2>How it works</h2>
+    <p>A haplotype is read as an unordered set of markers by a transformer without positional encodings, so the
+      same model handles any panel or subset. The output layer follows the FamilyTreeDNA haplotree (as of
+      20 November 2026, 96,930 clades) instead of a fixed list of haplogroups: at each branching point it gives the
+      probability of each subclade given its parent, and the probability of a clade is the product along its path.
+      The prediction is the deepest clade whose probability reaches a threshold set for each panel, so that at most
+      5 % of calls name a wrong branch.</p>
+
+    <h2>Results</h2>
+    <img src="results.png" alt="Top-1 accuracy of NevGen, Semargl and CladeFormer by panel" class="figure">
+    <p>Measured on cladeformer-2026.12-eval, trained without the test kits. The released model uses the same recipe
+      trained on every kit. Architecture, training data and evaluation are described in the
+      <a href="https://huggingface.co/fj-blanco/cladeformer">model card</a>.</p>
+
+    <h2>On this page</h2>
+    <p>The predictor runs the model in the browser with ONNX Runtime Web. The model files are downloaded from
+      Hugging Face on the first prediction and then cached; markers and tables are never uploaded.</p>
+    <p>Not validated for forensic casework.</p>
+
+    <p class="note">Javier Blanco-Romero · <a href="https://github.com/fj-blanco/cladeformer">source code</a> · MIT license</p>
+  </main>
+</body>
+</html>

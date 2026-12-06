@@ -1,4 +1,4 @@
-"""Export for CPU / browser inference.
+"""Export for CPU / browser inference (used by the web predictor in ``docs/``).
 
 Writes to ``--out``:
 
@@ -8,14 +8,16 @@ Writes to ``--out``:
   (``h(x)``, or ``z(x)`` on the hyperboloid in Lorentz mode).
 * ``node_embeddings.f16.bin``  node points ``E`` (float16, row-major [V, D]).
 * ``node_bias.f32.bin``        biases ``b`` (float32 [V]).
-* ``tree.json``                names, parents and basal flags (node ids = rows).
-* ``manifest.json``            shapes, geometry, temperature, vocabulary, calibration.
+* ``tree.json``                names, parents and paragroup flags (node ids = rows).
+* ``manifest.json``            model name, shapes, geometry, vocabulary, panels, calibration.
 
 A client runs the encoder once and does the beam search of
 ``inference/beam_search.py`` with these arrays. The int8 encoder is about a third
 of the size but not identical: check its calls against the fp32 export before use.
 
-    python -m cladeformer.inference.export_onnx --checkpoint runs/large/hierarchy/last.pt --out export/
+    python -m cladeformer.inference.export_onnx --model fj-blanco/cladeformer --out export/
+    python -m cladeformer.inference.export_onnx --checkpoint runs/large/hierarchy/last.pt \\
+        --calibration runs/large/hierarchy/calibration.json --out export/
 """
 
 from __future__ import annotations
@@ -28,8 +30,8 @@ import numpy as np
 import torch
 from torch import nn
 
-from ..data.tokenizer import CLS, N_SPECIAL, PAD
-from ..training.common import load_checkpoint
+from ..data.dataset import FTDNA_ORDER, LAB_PANELS, PANELS
+from ..data.tokenizer import CLS, LOCUS_ALIASES, N_SPECIAL, PAD
 
 
 class QueryModel(nn.Module):
@@ -52,10 +54,31 @@ def example_inputs(n_tokens: int = 40, batch: int = 2):
     return loci, alleles, states, loci == PAD
 
 
-def export(checkpoint: Path, out: Path, calibration: Path | None = None, int8: bool = False, opset: int = 18) -> dict:
-    model, vocab, tree, _ = load_checkpoint(checkpoint)
-    model.eval()
-    qm = QueryModel(model).eval()
+def load(model: str | None, checkpoint: Path | None, calibration: Path | None):
+    """``(model, vocab, tree, calibration, name)`` from a released model or a training checkpoint."""
+    if model:
+        from .pretrained import load_pretrained
+
+        net, vocab, tree, cal, config = load_pretrained(model)
+        return net, vocab, tree, cal, config["name"]
+    from ..training.common import load_checkpoint
+
+    net, vocab, tree, _ = load_checkpoint(checkpoint)
+    cal = json.loads(Path(calibration).read_text()) if calibration else None
+    return net, vocab, tree, cal, Path(checkpoint).stem
+
+
+def export(
+    model: str | None,
+    out: Path,
+    checkpoint: Path | None = None,
+    calibration: Path | None = None,
+    int8: bool = False,
+    opset: int = 18,
+) -> dict:
+    net, vocab, tree, cal, name = load(model, checkpoint, calibration)
+    net.eval()
+    qm = QueryModel(net).eval()
     out.mkdir(parents=True, exist_ok=True)
     onnx_path = out / "encoder.onnx"
     inputs = example_inputs()
@@ -67,9 +90,7 @@ def export(checkpoint: Path, out: Path, calibration: Path | None = None, int8: b
     )
     onnx_prog.save(str(onnx_path))
 
-    report = {"encoder.onnx": onnx_path.stat().st_size}
-    max_diff = _check(qm, onnx_path)
-    report["max_abs_diff_fp32"] = max_diff
+    report = {"encoder.onnx": onnx_path.stat().st_size, "max_abs_diff_fp32": _check(qm, onnx_path)}
     if int8:
         from onnxruntime.quantization import QuantType, quantize_dynamic
 
@@ -79,8 +100,8 @@ def export(checkpoint: Path, out: Path, calibration: Path | None = None, int8: b
         report["max_abs_diff_int8"] = _check(qm, q8)
 
     with torch.no_grad():
-        points = model.tree_head.node_points().cpu().numpy()
-        bias = model.tree_head.node_bias.detach().cpu().numpy()
+        points = net.tree_head.node_points().cpu().numpy()
+        bias = net.tree_head.node_bias.detach().cpu().numpy()
     points.astype(np.float16).tofile(out / "node_embeddings.f16.bin")
     bias.astype(np.float32).tofile(out / "node_bias.f32.bin")
     (out / "tree.json").write_text(
@@ -89,18 +110,26 @@ def export(checkpoint: Path, out: Path, calibration: Path | None = None, int8: b
             separators=(",", ":"),
         )
     )
+    local = ("checkpoint", "thresholds_from", "note")
     manifest = {
-        "format": "cladeformer-export/1",
-        "geometry": model.cfg.geometry,
+        "format": "cladeformer-export/2",
+        "name": name,
+        "geometry": net.cfg.geometry,
         "d_query": int(points.shape[1]),
         "n_nodes": int(points.shape[0]),
-        "temperature": float(model.tree_head.log_tau.exp()) if model.cfg.geometry == "lorentz" else None,
-        "score": ("-acosh(z0*e0 - z.e)/tau + b" if model.cfg.geometry == "lorentz" else "q.e/sqrt(d_model) + b"),
-        "d_model": model.cfg.d_model,
-        "vocab": {"names": vocab.names, "special": {"PAD": PAD, "CLS": CLS}, "first_locus_id": N_SPECIAL},
-        "calibration": json.loads(Path(calibration).read_text())
-        if calibration and Path(calibration).exists()
-        else None,
+        "temperature": float(net.tree_head.log_tau.exp()) if net.cfg.geometry == "lorentz" else None,
+        "score": ("-acosh(z0*e0 - z.e)/tau + b" if net.cfg.geometry == "lorentz" else "q.e/sqrt(d_model) + b"),
+        "d_model": net.cfg.d_model,
+        "vocab": {
+            "names": vocab.names,
+            "stats": vocab.stats,
+            "special": {"PAD": PAD, "CLS": CLS},
+            "first_locus_id": N_SPECIAL,
+            "aliases": LOCUS_ALIASES,
+        },
+        "panels": {p: FTDNA_ORDER[:n] for p, n in PANELS.items()},
+        "lab_panels": LAB_PANELS,
+        "calibration": {k: v for k, v in cal.items() if k not in local} if cal else None,
         "files": report,
     }
     (out / "manifest.json").write_text(json.dumps(manifest, indent=1))
@@ -123,12 +152,14 @@ def _check(qm: nn.Module, path: Path) -> float:
 
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--checkpoint", type=Path, required=True)
+    src = ap.add_mutually_exclusive_group(required=True)
+    src.add_argument("--model", help="released model: folder or Hugging Face id")
+    src.add_argument("--checkpoint", type=Path, help="training checkpoint (with --calibration)")
     ap.add_argument("--calibration", type=Path)
     ap.add_argument("--out", type=Path, default=Path("export"))
     ap.add_argument("--int8", action="store_true")
     args = ap.parse_args(argv)
-    export(args.checkpoint, args.out, args.calibration, args.int8)
+    export(args.model, args.out, args.checkpoint, args.calibration, args.int8)
 
 
 if __name__ == "__main__":
